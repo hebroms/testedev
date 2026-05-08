@@ -9,7 +9,6 @@ type JwtPayload = {
 
 interface AuthRequest extends Request {
   user?: JwtPayload;
-;
 }
 
 /**
