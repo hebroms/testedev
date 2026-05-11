@@ -4,7 +4,7 @@
  */
 
 // Definição de tipos básicos para a resposta da API (pode ser expandido conforme necessário)
-type ApiResponse<T> = { 
+type ApiResponse<T> = {
   success: boolean,
   data: T,
   error: string | null
@@ -15,6 +15,16 @@ type ApiResponse<T> = {
  */
 interface ApiConfig {
   baseUrl: string;
+}
+
+/**
+ * Interface de exemplo para um Produto (necessária para tipagem).
+ */
+export interface Product {
+    id: number;
+    name: string;
+    price: number;
+    description?: string;
 }
 
 /**
@@ -64,7 +74,7 @@ export class ApiService {
       // Captura erros de rede ou erros lançados acima
       console.error(`Falha na requisição para ${url}:`, error);
       const errorMessage = error instanceof Error ? error.message : "Erro desconhecido ao comunicar com a API.";
-      return { success: false, data: null, error: errorMessage };
+      return { success: false, data: null, error: errorMessage};
     }
   }
 
@@ -96,7 +106,15 @@ export class ApiService {
     return response;
   }
 
-  // Métodos adicionais (PUT, DELETE, etc.) podem ser implementados aqui...
+  /**
+   * Método específico para buscar detalhes de um produto.
+   * @param productId O ID do produto a ser buscado.
+   * @returns Uma Promise contendo os detalhes do produto.
+   */
+  async getProduct(productId: number): Promise<ApiResponse<Product>> {
+    const endpoint = `/products/${productId}`;
+    return this.get<Product>(endpoint);
+  }
 }
 
 // --- Exemplo de uso e configuração (Pode ser movido para um arquivo de configuração se necessário) ---
